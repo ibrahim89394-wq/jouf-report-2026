@@ -66,8 +66,9 @@ h2{font-size:clamp(22px,3vw,32px);font-weight:700}
 #flyMap{position:absolute;inset:0}
 .fmap::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,26,20,.55),transparent 22%,transparent 62%,rgba(11,26,20,.85))}
 .fsteps{position:relative;margin-top:-100svh;z-index:2}
-.fstep{min-height:100svh;display:flex;align-items:center;padding:12vh max(5vw,16px)}
-.fcard{width:min(100%,420px);background:rgba(11,26,20,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(212,176,106,.35);border-radius:22px;padding:24px 26px;opacity:.25;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.fstep{min-height:62svh;display:flex;align-items:center;padding:4vh max(5vw,16px)}
+.fintro{min-height:100svh}
+.fcard{width:min(100%,420px);background:rgba(11,26,20,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(212,176,106,.35);border-radius:22px;padding:24px 26px;opacity:.25;transform:translateY(16px);transition:opacity .4s,transform .4s}
 .fstep.on .fcard{opacity:1;transform:none}
 .fcard .ix{font-size:13px;color:var(--gold);letter-spacing:0}
 .fcard h2{font-size:clamp(26px,3.4vw,36px);margin-top:4px}
@@ -98,7 +99,7 @@ h2{font-size:clamp(22px,3vw,32px);font-weight:700}
 @media(max-width:700px){.fcue{bottom:auto;top:16px;flex-direction:row;gap:8px;padding:8px 16px}}
 .fattr{position:absolute;bottom:6px;left:10px;z-index:3;font-size:11px;color:rgba(255,255,255,.6)}
 .fnomap .fattr{display:none}
-@media(max-width:700px){.fstep{align-items:flex-end;padding-bottom:6vh}.fcard{padding:18px 20px}}
+@media(max-width:700px){.fstep{align-items:flex-end;padding-bottom:2vh}.fcard{padding:18px 20px;opacity:0}}
 </style>
 <section id="fly" aria-label="رحلة فوق منطقة الجوف">
   <div class="fmap"><div id="flyMap"></div><div class="fbar"><i id="fbar"></i></div><button class="fcue" id="fcue" type="button" aria-label="مرّر للأسفل"><span id="fcueT">مرّر للأسفل لبدء الرحلة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="fattr">صور: Esri · تضاريس: AWS Terrain Tiles</div></div>
@@ -314,7 +315,7 @@ function go(id){
   cue.classList.toggle('off',id==='all');cueT.textContent=id==='intro'?'مرّر للأسفل لبدء الرحلة':'مرّر للموقع التالي';
   if(!map)return;
   const v={...views[id],padding:pad()};map.stop();
-  RM?map.jumpTo(v):map.flyTo({...v,duration:id==='intro'||id==='all'?3200:4200,curve:1.5,essential:true});
+  RM?map.jumpTo(v):map.flyTo({...v,duration:id==='intro'||id==='all'?1800:2200,curve:1.3,essential:true});
 }
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.dataset.i;if(String(cur)!==id)go(id)}})},{rootMargin:'-45% 0px -45% 0px'});
 sEls.forEach(e=>io.observe(e));
