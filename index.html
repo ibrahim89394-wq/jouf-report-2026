@@ -298,13 +298,14 @@ const sEls=[...steps.children];
 let map=null,pins={},cur='intro',orbit=null;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const views={intro:{center:[39.75,29.75],zoom:6.9,pitch:50,bearing:-12},all:{center:[39.8,29.85],zoom:7.1,pitch:40,bearing:8}};
-pts.forEach((k,i)=>views[i]={center:FLY[k],zoom:11.3,pitch:64,bearing:-35+i*22});
+pts.forEach((k,i)=>views[i]={center:FLY[k],zoom:11.3,pitch:58,bearing:-35+i*22});
+const pad=()=>innerWidth>700?{top:40,bottom:40,left:40,right:Math.min(500,innerWidth*.42)}:{top:40,bottom:Math.round(innerHeight*.45),left:20,right:20};
 function go(id){
   cur=id;sEls.forEach(e=>e.classList.toggle('on',e.dataset.i===String(id)));
   const n=id==='intro'?0:id==='all'?pts.length+1:+id+1;bar.style.width=(100*n/(pts.length+1))+'%';
   Object.entries(pins).forEach(([k,el])=>el.classList.toggle('on',pts[id]===k));
   if(!map)return;
-  const v=views[id];map.stop();
+  const v={...views[id],padding:pad()};map.stop();
   RM?map.jumpTo(v):map.flyTo({...v,duration:id==='intro'||id==='all'?3200:4200,curve:1.5,essential:true});
 }
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.dataset.i;if(String(cur)!==id)go(id)}})},{rootMargin:'-45% 0px -45% 0px'});
@@ -312,13 +313,13 @@ sEls.forEach(e=>io.observe(e));
 function init(){
   if(!window.maplibregl){document.getElementById('fly').classList.add('fnomap');return}
   try{
-    map=new maplibregl.Map({container:'flyMap',interactive:false,attributionControl:false,...views.intro,maxPitch:75,
+    map=new maplibregl.Map({container:'flyMap',interactive:false,attributionControl:false,...views.intro,maxPitch:75,maxTileCacheSize:400,
       style:{version:8,sources:{
         sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:17},
         dem:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:13}},
         layers:[{id:'bg',type:'background',paint:{'background-color':'#c8b48c'}},{id:'sat',type:'raster',source:'sat',paint:{'raster-saturation':-0.1,'raster-contrast':0.08}}],
         terrain:{source:'dem',exaggeration:2.2},
-        sky:{'sky-color':'#7fa9c9','horizon-color':'#efe2c6','fog-color':'#efe2c6','sky-horizon-blend':0.7,'horizon-fog-blend':0.5,'fog-ground-blend':0.35}}});
+        sky:{'sky-color':'#7fa9c9','horizon-color':'#efe2c6','fog-color':'#efe2c6','sky-horizon-blend':0.7,'horizon-fog-blend':0.8,'fog-ground-blend':0.65}}});
     map.on('error',e=>console.warn('map',e&&e.error&&e.error.message));
     pts.forEach(k=>{const el=document.createElement('div');el.className='pin';el.innerHTML=`<div class="d">${LOC[k][0]}</div><div class="n">${esc(k)}</div>`;pins[k]=el;new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(FLY[k]).addTo(map)});
     map.on('load',()=>{go(cur);
