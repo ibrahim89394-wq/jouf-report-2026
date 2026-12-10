@@ -91,12 +91,17 @@ h2{font-size:clamp(22px,3vw,32px);font-weight:700}
 .pin.on{transform:scale(1.25);opacity:1}
 .pin.on .d{animation:pulse 1.8s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(240,215,154,.7)}100%{box-shadow:0 0 0 18px rgba(240,215,154,0)}}
+.fcue{position:absolute;z-index:4;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(11,26,20,.85);border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:8px 20px 6px;font:600 15px/1.3 "IBM Plex Sans Arabic";cursor:pointer;transition:opacity .4s;min-height:44px;white-space:nowrap}
+.fcue svg{width:22px;height:22px;animation:bob 1.3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+.fcue.off{opacity:0;pointer-events:none}
+@media(max-width:700px){.fcue{bottom:auto;top:16px;flex-direction:row;gap:8px;padding:8px 16px}}
 .fattr{position:absolute;bottom:6px;left:10px;z-index:3;font-size:11px;color:rgba(255,255,255,.6)}
 .fnomap .fattr{display:none}
 @media(max-width:700px){.fstep{align-items:flex-end;padding-bottom:6vh}.fcard{padding:18px 20px}}
 </style>
 <section id="fly" aria-label="رحلة فوق منطقة الجوف">
-  <div class="fmap"><div id="flyMap"></div><div class="fbar"><i id="fbar"></i></div><div class="fattr">صور: Esri · تضاريس: AWS Terrain Tiles</div></div>
+  <div class="fmap"><div id="flyMap"></div><div class="fbar"><i id="fbar"></i></div><button class="fcue" id="fcue" type="button" aria-label="مرّر للأسفل"><span id="fcueT">مرّر للأسفل لبدء الرحلة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="fattr">صور: Esri · تضاريس: AWS Terrain Tiles</div></div>
   <div class="fsteps" id="fsteps"></div>
 </section>
 
@@ -299,11 +304,14 @@ let map=null,pins={},cur='intro',orbit=null;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const views={intro:{center:[39.75,29.75],zoom:6.9,pitch:50,bearing:-12},all:{center:[39.8,29.85],zoom:7.1,pitch:40,bearing:8}};
 pts.forEach((k,i)=>views[i]={center:FLY[k],zoom:11.3,pitch:58,bearing:-35+i*22});
+const cue=document.getElementById('fcue'),cueT=document.getElementById('fcueT');
+cue.onclick=()=>{const i=sEls.findIndex(e=>e.classList.contains('on'));const nx=sEls[i+1]||document.getElementById('top');nx.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})};
 const pad=()=>innerWidth>700?{top:40,bottom:40,left:40,right:Math.min(500,innerWidth*.42)}:{top:40,bottom:Math.round(innerHeight*.45),left:20,right:20};
 function go(id){
   cur=id;sEls.forEach(e=>e.classList.toggle('on',e.dataset.i===String(id)));
   const n=id==='intro'?0:id==='all'?pts.length+1:+id+1;bar.style.width=(100*n/(pts.length+1))+'%';
   Object.entries(pins).forEach(([k,el])=>el.classList.toggle('on',pts[id]===k));
+  cue.classList.toggle('off',id==='all');cueT.textContent=id==='intro'?'مرّر للأسفل لبدء الرحلة':'مرّر للموقع التالي';
   if(!map)return;
   const v={...views[id],padding:pad()};map.stop();
   RM?map.jumpTo(v):map.flyTo({...v,duration:id==='intro'||id==='all'?3200:4200,curve:1.5,essential:true});
