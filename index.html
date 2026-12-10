@@ -65,7 +65,7 @@ h2{font-size:clamp(22px,3vw,32px);font-weight:700}
 .fmap{position:sticky;top:0;height:100svh;width:100%;overflow:hidden;background:radial-gradient(900px 500px at 70% 20%,#1d4a37,transparent 60%),linear-gradient(180deg,#0e2219,#0b1a14)}
 #flyMap{position:absolute;inset:0}
 .fmap::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,26,20,.55),transparent 22%,transparent 62%,rgba(11,26,20,.85))}
-.fsteps{position:relative;margin-top:-100svh;z-index:2}
+.fsteps{position:relative;margin-top:-100svh;z-index:2;pointer-events:none}.fsteps .fcard{pointer-events:auto}
 .fstep{min-height:62svh;display:flex;align-items:center;padding:4vh max(5vw,16px)}
 .fintro{min-height:100svh}
 .fcard{width:min(100%,420px);background:rgba(11,26,20,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(212,176,106,.35);border-radius:22px;padding:24px 26px;opacity:.25;transform:translateY(16px);transition:opacity .4s,transform .4s}
@@ -92,17 +92,24 @@ h2{font-size:clamp(22px,3vw,32px);font-weight:700}
 .pin.on{transform:scale(1.25);opacity:1}
 .pin.on .d{animation:pulse 1.8s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(240,215,154,.7)}100%{box-shadow:0 0 0 18px rgba(240,215,154,0)}}
-.fcue{position:absolute;z-index:4;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(11,26,20,.85);border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:8px 20px 6px;font:600 15px/1.3 "IBM Plex Sans Arabic";cursor:pointer;transition:opacity .4s;min-height:44px;white-space:nowrap}
-.fcue svg{width:22px;height:22px;animation:bob 1.3s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(5px)}}
-.fcue.off{opacity:0;pointer-events:none}
-@media(max-width:700px){.fcue{bottom:auto;top:16px;flex-direction:row;gap:8px;padding:8px 16px}}
+.fcue{position:absolute;z-index:4;left:50%;bottom:24px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;transition:opacity .4s}
+.ftour{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(180deg,#E3C27A,#C29A45);color:#0b1a14;border:0;border-radius:999px;padding:10px 26px 10px 22px;font:700 17px/1.3 "Noto Kufi Arabic","IBM Plex Sans Arabic";cursor:pointer;min-height:48px;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 0 0 rgba(240,215,154,.6);animation:halo 2.4s infinite}
+.ftour svg{width:20px;height:20px}.ftour .ic-pause{display:none}.ftour.play .ic-pause{display:block}.ftour.play .ic-play{display:none}.ftour.play{animation:none;background:rgba(11,26,20,.88);color:var(--gold2);border:1px solid var(--gold)}
+.ftour:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes halo{70%{box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 0 14px rgba(240,215,154,0)}100%{box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 0 0 rgba(240,215,154,0)}}
+.fhint2{display:inline-flex;align-items:center;gap:4px;color:#fff;font:600 14px/1.3 "IBM Plex Sans Arabic";text-shadow:0 1px 6px rgba(0,0,0,.7);white-space:nowrap}
+.fhint2 svg{width:18px;height:18px;animation:bob 1.3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+.fnote{color:var(--mute);font-size:14px;margin:14px 0 0}
+button.pin{background:none;border:0;padding:0;font:inherit}
+.pin{cursor:pointer}
+@media(max-width:700px){.fcue{bottom:auto;top:14px}.ftour{font-size:15px;padding:8px 20px 8px 16px;min-height:44px}}
 .fattr{position:absolute;bottom:6px;left:10px;z-index:3;font-size:11px;color:rgba(255,255,255,.6)}
 .fnomap .fattr{display:none}
 @media(max-width:700px){.fstep{align-items:flex-end;padding-bottom:2vh}.fcard{padding:18px 20px;opacity:0}}
 </style>
 <section id="fly" aria-label="رحلة فوق منطقة الجوف">
-  <div class="fmap"><div id="flyMap"></div><div class="fbar"><i id="fbar"></i></div><button class="fcue" id="fcue" type="button" aria-label="مرّر للأسفل"><span id="fcueT">مرّر للأسفل لبدء الرحلة</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="fattr">صور: Esri · تضاريس: AWS Terrain Tiles</div></div>
+  <div class="fmap"><div id="flyMap"></div><div class="fbar"><i id="fbar"></i></div><div class="fcue" id="fcue"><button class="ftour" id="ftour" type="button"><svg class="ic-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><svg class="ic-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/></svg><span id="ftourL">ابدأ الجولة</span></button><span class="fhint2" id="fcueT">أو مرّر للأسفل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div><div class="fattr">صور: Esri · تضاريس: AWS Terrain Tiles</div></div>
   <div class="fsteps" id="fsteps"></div>
 </section>
 
@@ -289,36 +296,57 @@ if(FLYOK){
 const FLY={'طبرجل':[38.217,30.5],'بسيطا':[38.396,29.799],'ميقوع':[38.9174,29.8142],'اصفان':[39.6776,29.6583],'شيبة':[38.5501,30.4301],'دومة الجندل':[39.8683,29.8114],'سكاكا':[40.2,29.9697],'قارا':[40.2222,29.88],'خوعا':[40.4465,29.7963],'عذفاء':[41.4397,29.2544]};
 const CN={camel:'رعي الإبل والأبقار',sheep:'رعي الضأن والماعز',camp:'التخييم دون ترخيص',fire:'إشعال النار',wood:'نقل وتخزين الحطب',vehicle:'دخول المركبات',fence:'قطع المسيجات'};
 const nf=n=>Math.round(n).toLocaleString('en-US');
-const LOC=Object.fromEntries(D.loc);
-const pts=Object.keys(FLY).filter(k=>FLY[k]&&LOC[k]).sort((a,b)=>FLY[a][0]-FLY[b][0]);
-const steps=document.getElementById('fsteps'),bar=document.getElementById('fbar');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LOC=Object.fromEntries(D.loc);
+const pts=Object.keys(FLY).filter(k=>FLY[k]&&LOC[k]);
+const singles=pts.filter(k=>LOC[k][0]===1).sort((a,b)=>FLY[a][0]-FLY[b][0]);
+const others=pts.filter(k=>LOC[k][0]>1).sort((a,b)=>FLY[a][0]-FLY[b][0]);
+const avg=ks=>[ks.reduce((s,k)=>s+FLY[k][0],0)/ks.length,ks.reduce((s,k)=>s+FLY[k][1],0)/ks.length];
+const STOPS=[...(singles.length?[{name:`${singles.length} مواقع بمخالفة واحدة`,keys:singles,c:avg(singles),group:1}]:[]),...others.map(k=>({name:k,keys:[k],c:FLY[k]}))];
+const N=STOPS.length,steps=document.getElementById('fsteps'),bar=document.getElementById('fbar');
 const types=k=>Object.entries(D.locCat[k]||{}).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<span>${esc(CN[c]||c)}<b>${v}</b></span>`).join('');
 const rest=D.loc.filter(([k])=>!pts.includes(k));
-const restN=rest.reduce((s,[,v])=>s+v[0],0);
+const sum=(ks,j)=>ks.reduce((s,k)=>s+LOC[k][j],0);
 steps.innerHTML=
-`<div class="fstep fintro on" data-i="intro"><div class="fcard"><img src="data:image/png;base64,${document.querySelector('.logo')?.src.split(',')[1]||''}" alt=""><div class="ix">فرع منطقة الجوف · 2026</div><h2>رحلة فوق منطقة الجوف</h2><div class="fbig"><div><b>${nf(D.total)}</b><span>مخالفة مضبوطة</span></div><div><b>${D.loc.length}</b><span>موقع ضبط</span></div><div><b>${(D.amount/1e6).toFixed(2)}</b><span>مليون ريال</span></div></div><div class="fhint"><i></i>مرّر للأسفل لزيارة مواقع الضبط</div></div></div>`+
-pts.map((k,i)=>{const v=LOC[k];return `<div class="fstep" data-i="${i}"><div class="fcard"><div class="ix">موقع ${i+1} من ${pts.length}</div><h2>${esc(k)}</h2><div class="fbig"><div><b>${v[0]}</b><span>مخالفة</span></div><div><b>${nf(v[1])}</b><span>ريال</span></div><div><b>${(100*v[0]/D.total).toFixed(v[0]/D.total<.01?1:0)}%</b><span>من الإجمالي</span></div></div><div class="chips">${types(k)}</div></div></div>`}).join('')+
-`<div class="fstep" data-i="all"><div class="fcard"><div class="ix">الصورة الكاملة</div><h2>${D.loc.length} موقع ضبط خلال العام</h2><div class="fbig"><div><b>${nf(D.total)}</b><span>مخالفة</span></div><div><b>${nf(D.amount)}</b><span>ريال</span></div></div>${rest.length?`<p class="lede" style="font-size:14px">${rest.map(([k,v])=>`${esc(k)} (${v[0]})`).join('، ')} مسجّلة دون نقطة محددة على الخريطة.</p>`:''}<div class="fhint"><i></i>تابع التقرير</div></div></div>`;
+`<div class="fstep fintro on" data-i="intro"><div class="fcard"><img src="data:image/png;base64,${document.querySelector('.logo')?.src.split(',')[1]||''}" alt=""><div class="ix">فرع منطقة الجوف · 2026</div><h2>جولة فوق منطقة الجوف</h2><div class="fbig"><div><b>${nf(D.total)}</b><span>مخالفة مضبوطة</span></div><div><b>${D.loc.length}</b><span>موقع ضبط</span></div><div><b>${(D.amount/1e6).toFixed(2)}</b><span>مليون ريال</span></div></div><p class="fnote">ارتفاع كل عمود على الخريطة يمثل عدد المخالفات في موقعه.</p></div></div>`+
+STOPS.map((s,i)=>{const n=sum(s.keys,0),a=sum(s.keys,1);return `<div class="fstep" data-i="${i}"><div class="fcard"><div class="ix">محطة ${i+1} من ${N}</div><h2>${esc(s.name)}</h2><div class="fbig"><div><b>${n}</b><span>${n===1?'مخالفة':'مخالفة'}</span></div><div><b>${nf(a)}</b><span>ريال</span></div><div><b>${(100*n/D.total).toFixed(n/D.total<.01?1:0)}%</b><span>من الإجمالي</span></div></div><div class="chips">${s.group?s.keys.map(k=>`<span>${esc(k)}<b>${esc(CN[Object.keys(D.locCat[k]||{})[0]]||'')}</b></span>`).join(''):types(s.keys[0])}</div></div></div>`}).join('')+
+`<div class="fstep" data-i="all"><div class="fcard"><div class="ix">الصورة الكاملة</div><h2>${D.loc.length} موقع ضبط خلال العام</h2><div class="fbig"><div><b>${nf(D.total)}</b><span>مخالفة</span></div><div><b>${nf(D.amount)}</b><span>ريال</span></div></div>${rest.length?`<p class="fnote">${rest.map(([k,v])=>`${esc(k)} (${v[0]})`).join('، ')} مسجّلة دون نقطة محددة على الخريطة.</p>`:''}<div class="fhint"><i></i>تابع التقرير</div></div></div>`;
 const sEls=[...steps.children];
-let map=null,pins={},cur='intro',orbit=null;
+let map=null,pins={},cur='intro',touring=false,tourT=null,segAnim=null,lastIdx=-1;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const views={intro:{center:[39.75,29.75],zoom:6.9,pitch:50,bearing:-12},all:{center:[39.8,29.85],zoom:7.1,pitch:40,bearing:8}};
-pts.forEach((k,i)=>views[i]={center:FLY[k],zoom:11.3,pitch:58,bearing:-35+i*22});
-const cue=document.getElementById('fcue'),cueT=document.getElementById('fcueT');
-cue.onclick=()=>{const i=sEls.findIndex(e=>e.classList.contains('on'));const nx=sEls[i+1]||document.getElementById('top');nx.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})};
-const pad=()=>innerWidth>700?{top:40,bottom:40,left:40,right:Math.min(500,innerWidth*.42)}:{top:40,bottom:Math.round(innerHeight*.45),left:20,right:20};
+const views={intro:{center:[39.75,29.75],zoom:6.9,pitch:50,bearing:-12},all:{center:[39.8,29.85],zoom:7.1,pitch:45,bearing:8}};
+STOPS.forEach((s,i)=>views[i]=s.group?{center:s.c,zoom:7.6,pitch:50,bearing:-10}:{center:s.c,zoom:11,pitch:58,bearing:-35+i*24});
+const pad=()=>innerWidth>700?{top:60,bottom:90,left:40,right:Math.min(500,innerWidth*.42)}:{top:80,bottom:Math.round(innerHeight*.45),left:20,right:20};
+const tourB=document.getElementById('ftour'),tourL=document.getElementById('ftourL'),hint=document.getElementById('fcueT'),ctl=document.getElementById('fcue');
+const setBtn=()=>{tourL.textContent=touring?'إيقاف الجولة':cur==='all'?'أعد الجولة':'ابدأ الجولة';tourB.classList.toggle('play',touring);hint.style.display=touring||cur==='all'?'none':''};
+const stepEl=id=>sEls.find(e=>e.dataset.i===String(id));
+const show=id=>stepEl(id)?.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});
+function stopTour(){touring=false;clearTimeout(tourT);setBtn()}
+function tourNext(){if(!touring)return;const order=['intro',...STOPS.map((_,i)=>i),'all'];let k=order.findIndex(x=>String(x)===String(cur));if(k>=order.length-1){stopTour();return}const nx=order[k+1];show(nx);tourT=setTimeout(tourNext,nx==='all'?3000:4800)}
+tourB.onclick=()=>{if(touring){stopTour();return}touring=true;setBtn();if(cur==='all'){show('intro');tourT=setTimeout(tourNext,1600)}else tourNext()};
+['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,e=>{if(touring&&!tourB.contains(e.target))stopTour()},{passive:true}));
+/* route */
+const routeC=STOPS.map(s=>s.c);
+function setRoute(c){map?.getSource('route')?.setData({type:'Feature',geometry:{type:'LineString',coordinates:c.length>1?c:[]}})}
+function animRoute(from,to,ms){cancelAnimationFrame(segAnim);const base=routeC.slice(0,from+1),a=routeC[from],b=routeC[to],t0=performance.now();
+  const f=t=>{const p=Math.min(1,(t-t0)/ms),e=p<.5?2*p*p:1-(-2*p+2)**2/2;setRoute([...base,[a[0]+(b[0]-a[0])*e,a[1]+(b[1]-a[1])*e]]);if(p<1)segAnim=requestAnimationFrame(f)};segAnim=requestAnimationFrame(f)}
 function go(id){
   cur=id;sEls.forEach(e=>e.classList.toggle('on',e.dataset.i===String(id)));
-  const n=id==='intro'?0:id==='all'?pts.length+1:+id+1;bar.style.width=(100*n/(pts.length+1))+'%';
-  Object.entries(pins).forEach(([k,el])=>el.classList.toggle('on',pts[id]===k));
-  cue.classList.toggle('off',id==='all');cueT.textContent=id==='intro'?'مرّر للأسفل لبدء الرحلة':'مرّر للموقع التالي';
+  const n=id==='intro'?0:id==='all'?N+1:+id+1;bar.style.width=(100*n/(N+1))+'%';
+  const act=typeof id==='number'||/^\d+$/.test(id)?STOPS[+id].keys:[];
+  Object.entries(pins).forEach(([k,el])=>el.classList.toggle('on',act.includes(k)));
+  setBtn();ctl.classList.toggle('end',id==='all');
   if(!map)return;
-  const v={...views[id],padding:pad()};map.stop();
-  RM?map.jumpTo(v):map.flyTo({...v,duration:id==='intro'||id==='all'?1800:2200,curve:1.3,essential:true});
+  const v={...views[id],padding:pad()},dur=RM?0:id==='intro'||id==='all'?1800:2300;map.stop();
+  RM?map.jumpTo(v):map.flyTo({...v,duration:dur,curve:1.3,essential:true});
+  const idx=id==='intro'?-1:id==='all'?N-1:+id;
+  cancelAnimationFrame(segAnim);
+  if(idx===lastIdx+1&&idx>0&&!RM)animRoute(lastIdx,idx,dur);else setRoute(routeC.slice(0,idx+1));
+  lastIdx=idx;
 }
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.dataset.i;if(String(cur)!==id)go(id)}})},{rootMargin:'-45% 0px -45% 0px'});
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const id=e.target.dataset.i;if(String(cur)!==id)go(/^\d+$/.test(id)?+id:id)}})},{rootMargin:'-45% 0px -45% 0px'});
 sEls.forEach(e=>io.observe(e));
+setBtn();
 function init(){
   if(!window.maplibregl){document.getElementById('fly').classList.add('fnomap');return}
   try{
@@ -330,9 +358,18 @@ function init(){
         terrain:{source:'dem',exaggeration:2.2},
         sky:{'sky-color':'#7fa9c9','horizon-color':'#efe2c6','fog-color':'#efe2c6','sky-horizon-blend':0.7,'horizon-fog-blend':0.8,'fog-ground-blend':0.65}}});
     map.on('error',e=>console.warn('map',e&&e.error&&e.error.message));
-    pts.forEach(k=>{const el=document.createElement('div');el.className='pin';el.innerHTML=`<div class="d">${LOC[k][0]}</div><div class="n">${esc(k)}</div>`;pins[k]=el;new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(FLY[k]).addTo(map)});
-    map.on('load',()=>{go(cur);
-      if(!RM){const spin=()=>{if(!map.isMoving()&&!document.hidden)map.setBearing(map.getBearing()+0.03);orbit=requestAnimationFrame(spin)};orbit=requestAnimationFrame(spin)}});
+    const mx=Math.max(...pts.map(k=>LOC[k][0]));
+    const ring=(c,r)=>{const o=[];for(let i=0;i<=28;i++){const a=i/28*2*Math.PI;o.push([c[0]+r*Math.cos(a)/Math.cos(c[1]*Math.PI/180)/111,c[1]+r*Math.sin(a)/111])}return [o]};
+    map.on('load',()=>{
+      map.addSource('cols',{type:'geojson',data:{type:'FeatureCollection',features:pts.map(k=>({type:'Feature',properties:{h:900+9000*Math.sqrt(LOC[k][0]/mx)},geometry:{type:'Polygon',coordinates:ring(FLY[k],1.3)}}))}});
+      map.addLayer({id:'cols',type:'fill-extrusion',source:'cols',paint:{'fill-extrusion-color':'#0F9754','fill-extrusion-height':['get','h'],'fill-extrusion-base':0,'fill-extrusion-opacity':.88,'fill-extrusion-vertical-gradient':true}});
+      map.addSource('route',{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:[]}}});
+      map.addLayer({id:'routeGlow',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#F0D79A','line-width':12,'line-opacity':.3,'line-blur':6}},'cols');
+      map.addLayer({id:'route',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#D4B06A','line-width':4}},'cols');
+      pts.forEach(k=>{const el=document.createElement('button');el.type='button';el.className='pin';el.setAttribute('aria-label',`${k}: ${LOC[k][0]} مخالفة`);el.innerHTML=`<span class="d">${LOC[k][0]}</span><span class="n">${esc(k)}</span>`;
+        el.onclick=()=>{stopTour();const i=STOPS.findIndex(s=>s.keys.includes(k));show(i)};pins[k]=el;new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(FLY[k]).addTo(map)});
+      go(cur);
+      if(!RM){const spin=()=>{if(!map.isMoving()&&!document.hidden)map.setBearing(map.getBearing()+0.03);requestAnimationFrame(spin)};requestAnimationFrame(spin)}});
   }catch(err){console.warn(err);document.getElementById('fly').classList.add('fnomap');map=null}
 }
 if(document.readyState==='complete')init();else addEventListener('load',init);
